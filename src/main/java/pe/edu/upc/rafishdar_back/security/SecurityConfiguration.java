@@ -314,6 +314,12 @@ public class SecurityConfiguration {
                                 .hasAnyAuthority("ADMIN", "PESCADOR", "TECNICO")
 
                                 .requestMatchers(
+                                        HttpMethod.GET,
+                                        "/rafishdar/gastos-operativos/eficiencia/zona/*"
+                                )
+                                .hasAnyAuthority("ADMIN", "PESCADOR", "TECNICO")
+
+                                .requestMatchers(
                                         "/rafishdar/gastos-operativos/**"
                                 )
                                 .hasAnyAuthority(
@@ -328,7 +334,8 @@ public class SecurityConfiguration {
                                 )
                                 .hasAnyAuthority(
                                         "ADMIN",
-                                        "PESCADOR"
+                                        "PESCADOR",
+                                        "TECNICO"
                                 )
 
                                 .requestMatchers(
