@@ -320,14 +320,13 @@ public class BitacoraServiceImpl implements BitacoraService {
             throw new BadRequestException("La palabra clave es obligatoria");
         }
 
-        User usuarioAutenticado = obtenerUsuarioAutenticado();
         zonaPescaRepository.findById(idZona)
                 .orElseThrow(() -> new ResourceNotFoundException("Zona de pesca no encontrada"));
 
         LocalDateTime ahora = LocalDateTime.now();
         LocalDateTime hace48Horas = ahora.minusHours(48);
         List<Bitacora> incidencias = bitacoraRepository.detectarIncidenciasRecientesEnZona(
-                idZona, hace48Horas, ahora, keyword, usuarioAutenticado.getId());
+                idZona, hace48Horas, ahora, keyword.trim());
         return !incidencias.isEmpty(); // Retorna true si detectó palabras de peligro
     }
 
